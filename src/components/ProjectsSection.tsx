@@ -1,4 +1,4 @@
-import { Github, ExternalLink, Folder } from "lucide-react";
+import { Github, ExternalLink, Folder, Globe, Shield, TrendingUp, Newspaper } from "lucide-react";
 
 const ProjectsSection = () => {
   const projects = [
@@ -9,6 +9,9 @@ const ProjectsSection = () => {
       tech: ["MongoDB", "Express.js", "React.js", "Node.js", "CSS"],
       github: "https://github.com/SathwikaJakkani/FUNDRAISER",
       featured: true,
+      icon: Globe,
+      gradient: "from-emerald-500/20 to-teal-500/20",
+      iconColor: "text-emerald-400",
     },
     {
       title: "Zero-Day Attack Detection (GANs)",
@@ -17,6 +20,9 @@ const ProjectsSection = () => {
       tech: ["Python", "GANs", "Machine Learning", "Deep Learning"],
       github: "https://github.com/SathwikaJakkani/GANS_MajorProject",
       featured: true,
+      icon: Shield,
+      gradient: "from-red-500/20 to-orange-500/20",
+      iconColor: "text-red-400",
     },
     {
       title: "Stock Price Prediction System",
@@ -24,6 +30,9 @@ const ProjectsSection = () => {
         "A forecasting tool that predicts future stock prices based on historical trends using ML algorithms like ARIMA and LSTM models.",
       tech: ["Python", "ARIMA", "LSTM", "Streamlit"],
       featured: true,
+      icon: TrendingUp,
+      gradient: "from-blue-500/20 to-cyan-500/20",
+      iconColor: "text-blue-400",
     },
     {
       title: "React News Project",
@@ -32,6 +41,9 @@ const ProjectsSection = () => {
       tech: ["JavaScript", "React.js", "API Integration"],
       github: "https://github.com/SathwikaJakkani/React_NEWSproject",
       featured: false,
+      icon: Newspaper,
+      gradient: "from-purple-500/20 to-pink-500/20",
+      iconColor: "text-purple-400",
     },
   ];
 
@@ -51,7 +63,9 @@ const ProjectsSection = () => {
 
         {/* Featured Projects */}
         <div className="space-y-24 mb-24">
-          {featuredProjects.map((project, index) => (
+          {featuredProjects.map((project, index) => {
+            const IconComponent = project.icon;
+            return (
             <div
               key={project.title}
               className={`relative grid md:grid-cols-12 gap-4 items-center ${
@@ -64,9 +78,10 @@ const ProjectsSection = () => {
                   index % 2 === 1 ? "md:col-start-6" : ""
                 } relative group`}
               >
-                <div className="aspect-video rounded-lg bg-gradient-to-br from-primary/10 to-accent/10 border border-border overflow-hidden">
-                  <div className="w-full h-full flex items-center justify-center bg-secondary/50 group-hover:bg-secondary/30 transition-colors duration-300">
-                    <Folder size={64} className="text-primary/50" />
+                <div className={`aspect-video rounded-lg bg-gradient-to-br ${project.gradient} border border-border overflow-hidden`}>
+                  <div className="w-full h-full flex flex-col items-center justify-center gap-4 bg-secondary/30 group-hover:bg-secondary/10 transition-colors duration-300">
+                    <IconComponent size={80} className={`${project.iconColor} group-hover:scale-110 transition-transform duration-300`} />
+                    <span className="font-mono text-sm text-muted-foreground">{project.tech[0]}</span>
                   </div>
                 </div>
               </div>
@@ -105,7 +120,8 @@ const ProjectsSection = () => {
                 </div>
               </div>
             </div>
-          ))}
+          );
+          })}
         </div>
 
         {/* Other Projects */}
