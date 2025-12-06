@@ -1,4 +1,8 @@
-import { Github, ExternalLink, Folder, Globe, Shield, TrendingUp, Newspaper } from "lucide-react";
+import { Github, Folder } from "lucide-react";
+import fundraiserImg from "@/assets/project-fundraiser.png";
+import securityImg from "@/assets/project-security.png";
+import stocksImg from "@/assets/project-stocks.png";
+import newsImg from "@/assets/project-news.png";
 
 const ProjectsSection = () => {
   const projects = [
@@ -9,9 +13,7 @@ const ProjectsSection = () => {
       tech: ["MongoDB", "Express.js", "React.js", "Node.js", "CSS"],
       github: "https://github.com/SathwikaJakkani/FUNDRAISER",
       featured: true,
-      icon: Globe,
-      gradient: "from-emerald-500/20 to-teal-500/20",
-      iconColor: "text-emerald-400",
+      image: fundraiserImg,
     },
     {
       title: "Zero-Day Attack Detection (GANs)",
@@ -20,9 +22,7 @@ const ProjectsSection = () => {
       tech: ["Python", "GANs", "Machine Learning", "Deep Learning"],
       github: "https://github.com/SathwikaJakkani/GANS_MajorProject",
       featured: true,
-      icon: Shield,
-      gradient: "from-red-500/20 to-orange-500/20",
-      iconColor: "text-red-400",
+      image: securityImg,
     },
     {
       title: "Stock Price Prediction System",
@@ -30,9 +30,7 @@ const ProjectsSection = () => {
         "A forecasting tool that predicts future stock prices based on historical trends using ML algorithms like ARIMA and LSTM models.",
       tech: ["Python", "ARIMA", "LSTM", "Streamlit"],
       featured: true,
-      icon: TrendingUp,
-      gradient: "from-blue-500/20 to-cyan-500/20",
-      iconColor: "text-blue-400",
+      image: stocksImg,
     },
     {
       title: "React News Project",
@@ -41,9 +39,7 @@ const ProjectsSection = () => {
       tech: ["JavaScript", "React.js", "API Integration"],
       github: "https://github.com/SathwikaJakkani/React_NEWSproject",
       featured: false,
-      icon: Newspaper,
-      gradient: "from-purple-500/20 to-pink-500/20",
-      iconColor: "text-purple-400",
+      image: newsImg,
     },
   ];
 
@@ -63,26 +59,26 @@ const ProjectsSection = () => {
 
         {/* Featured Projects */}
         <div className="space-y-24 mb-24">
-          {featuredProjects.map((project, index) => {
-            const IconComponent = project.icon;
-            return (
+          {featuredProjects.map((project, index) => (
             <div
               key={project.title}
               className={`relative grid md:grid-cols-12 gap-4 items-center ${
                 index % 2 === 1 ? "md:text-right" : ""
               }`}
             >
-              {/* Project Image/Placeholder */}
+              {/* Project Image */}
               <div
                 className={`md:col-span-7 ${
                   index % 2 === 1 ? "md:col-start-6" : ""
                 } relative group`}
               >
-                <div className={`aspect-video rounded-lg bg-gradient-to-br ${project.gradient} border border-border overflow-hidden`}>
-                  <div className="w-full h-full flex flex-col items-center justify-center gap-4 bg-secondary/30 group-hover:bg-secondary/10 transition-colors duration-300">
-                    <IconComponent size={80} className={`${project.iconColor} group-hover:scale-110 transition-transform duration-300`} />
-                    <span className="font-mono text-sm text-muted-foreground">{project.tech[0]}</span>
-                  </div>
+                <div className="aspect-video rounded-lg border border-border overflow-hidden">
+                  <img 
+                    src={project.image} 
+                    alt={project.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-primary/20 group-hover:bg-transparent transition-colors duration-300" />
                 </div>
               </div>
 
@@ -120,8 +116,7 @@ const ProjectsSection = () => {
                 </div>
               </div>
             </div>
-          );
-          })}
+          ))}
         </div>
 
         {/* Other Projects */}
@@ -132,9 +127,16 @@ const ProjectsSection = () => {
             </h3>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {otherProjects.map((project) => (
-                <div key={project.title} className="project-card group">
-                  <div className="flex justify-between items-start mb-6">
-                    <Folder size={40} className="text-primary" />
+                <div key={project.title} className="project-card group overflow-hidden">
+                  <div className="aspect-video -mx-6 -mt-6 mb-4 overflow-hidden">
+                    <img 
+                      src={project.image} 
+                      alt={project.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="flex justify-between items-start mb-4">
+                    <Folder size={32} className="text-primary" />
                     <div className="flex gap-4">
                       {project.github && (
                         <a
