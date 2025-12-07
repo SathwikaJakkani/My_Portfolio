@@ -1,4 +1,4 @@
-import { Github, Linkedin } from "lucide-react";
+import { Github, Linkedin, Instagram } from "lucide-react";
 
 const Footer = () => {
   return (
@@ -6,6 +6,14 @@ const Footer = () => {
       <div className="container mx-auto">
         {/* Fixed Social Links - Left Side */}
         <div className="hidden lg:flex fixed left-10 bottom-0 flex-col items-center gap-6 after:content-[''] after:w-px after:h-24 after:bg-muted-foreground">
+          <a
+            href="https://www.instagram.com/sathwika_jakkani"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-hover"
+          >
+            <Instagram size={20} />
+          </a>
           <a
             href="https://github.com/SathwikaJakkani"
             target="_blank"
@@ -21,17 +29,6 @@ const Footer = () => {
             className="link-hover"
           >
             <Linkedin size={20} />
-          </a>
-        </div>
-
-        {/* Fixed Email - Right Side */}
-        <div className="hidden lg:flex fixed right-10 bottom-0 flex-col items-center gap-6 after:content-[''] after:w-px after:h-24 after:bg-muted-foreground">
-          <a
-            href="mailto:sathwikajakkani27@gmail.com"
-            className="link-hover font-mono text-sm tracking-widest"
-            style={{ writingMode: "vertical-rl" }}
-          >
-            sathwikajakkani27@gmail.com
           </a>
         </div>
 

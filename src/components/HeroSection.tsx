@@ -20,16 +20,12 @@ const HeroSection = () => {
         </p>
         <div className="flex gap-4 animate-fade-up opacity-0" style={{ animationDelay: "500ms", animationFillMode: "forwards" }}>
           <a
-            href="#contact"
+            href="/Final_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             className="px-8 py-4 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90 transition-all duration-300 glow-effect"
           >
             Resume
-          </a>
-          <a
-            href="mailto:sathwikajakkani@gmail.com"
-            className="px-8 py-4 border border-primary text-primary rounded-lg font-medium hover:bg-primary/10 transition-all duration-300"
-          >
-            Say Hello
           </a>
         </div>
       </div>

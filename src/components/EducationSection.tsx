@@ -31,10 +31,7 @@ const EducationSection = () => {
     <section id="education" className="py-24 px-6 bg-secondary/20">
       <div className="container mx-auto max-w-4xl">
         <div className="flex items-center gap-4 mb-12">
-          <h2 className="section-heading whitespace-nowrap">
-            <span className="text-primary font-mono text-xl mr-2">04.</span>
-            Education
-          </h2>
+          <h2 className="section-heading whitespace-nowrap">Education</h2>
           <div className="h-px bg-border flex-1 max-w-xs" />
         </div>
 

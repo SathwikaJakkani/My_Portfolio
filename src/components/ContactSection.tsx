@@ -1,12 +1,10 @@
-import { Mail, Phone, Linkedin, Github } from "lucide-react";
+import { Mail, Linkedin, Github, Instagram } from "lucide-react";
 
 const ContactSection = () => {
   return (
     <section id="contact" className="py-24 px-6">
       <div className="container mx-auto max-w-2xl text-center">
-        <p className="font-mono text-primary mb-4">
-          <span className="text-primary">05.</span> What's Next?
-        </p>
+        <p className="font-mono text-primary mb-4">What's Next?</p>
         <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
           Get In Touch
         </h2>
@@ -25,18 +23,13 @@ const ContactSection = () => {
 
         <div className="flex justify-center gap-6 mt-8">
           <a
-            href="mailto:sathwikajakkani27@gmail.com"
+            href="https://www.instagram.com/sathwika_jakkani"
+            target="_blank"
+            rel="noopener noreferrer"
             className="social-icon"
-            aria-label="Email"
+            aria-label="Instagram"
           >
-            <Mail size={20} />
-          </a>
-          <a
-            href="tel:+919618049537"
-            className="social-icon"
-            aria-label="Phone"
-          >
-            <Phone size={20} />
+            <Instagram size={20} />
           </a>
           <a
             href="https://github.com/SathwikaJakkani"

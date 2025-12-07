@@ -4,21 +4,38 @@ import { Menu, X } from "lucide-react";
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
+
+      // Detect active section
+      const sections = ["about", "experience", "projects", "education", "contact"];
+      const scrollPosition = window.scrollY + 100;
+
+      for (const section of sections) {
+        const element = document.getElementById(section);
+        if (element) {
+          const offsetTop = element.offsetTop;
+          const offsetHeight = element.offsetHeight;
+          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
+            setActiveSection(section);
+            break;
+          }
+        }
+      }
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const navLinks = [
-    { href: "#about", label: "About" },
-    { href: "#experience", label: "Experience" },
-    { href: "#projects", label: "Projects" },
-    { href: "#education", label: "Education" },
-    { href: "#contact", label: "Contact" },
+    { href: "#about", label: "About", id: "about" },
+    { href: "#experience", label: "Experience", id: "experience" },
+    { href: "#projects", label: "Projects", id: "projects" },
+    { href: "#education", label: "Education", id: "education" },
+    { href: "#contact", label: "Contact", id: "contact" },
   ];
 
   return (
@@ -35,24 +52,20 @@ const Navigation = () => {
 
           {/* Desktop Navigation */}
           <ul className="hidden md:flex items-center gap-8">
-            {navLinks.map((link, index) => (
+            {navLinks.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="nav-link">
-                  <span className="text-primary font-mono text-xs mr-1">0{index + 1}.</span>
+                <a
+                  href={link.href}
+                  className={`nav-link transition-colors duration-300 ${
+                    activeSection === link.id
+                      ? "text-primary"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
                   {link.label}
                 </a>
               </li>
             ))}
-            <li>
-              <a
-                href="/Final_Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2 border border-primary text-primary rounded-lg hover:bg-primary/10 transition-all duration-300 text-sm font-medium"
-              >
-                Resume
-              </a>
-            </li>
           </ul>
 
           {/* Mobile Menu Button */}
@@ -68,28 +81,21 @@ const Navigation = () => {
         {isMobileMenuOpen && (
           <div className="md:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border">
             <ul className="flex flex-col items-center py-8 gap-6">
-              {navLinks.map((link, index) => (
+              {navLinks.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="nav-link text-lg"
+                    className={`nav-link text-lg transition-colors duration-300 ${
+                      activeSection === link.id
+                        ? "text-primary"
+                        : "text-muted-foreground"
+                    }`}
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
-                    <span className="text-primary font-mono text-sm mr-2">0{index + 1}.</span>
                     {link.label}
                   </a>
                 </li>
               ))}
-              <li>
-                <a
-                  href="/Final_Resume.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-6 py-3 border border-primary text-primary rounded-lg hover:bg-primary/10 transition-all duration-300 font-medium"
-                >
-                  Resume
-                </a>
-              </li>
             </ul>
           </div>
         )}
