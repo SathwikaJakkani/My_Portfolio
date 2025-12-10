@@ -31,6 +31,3 @@ npm run build
 - Interactive project cards
 - Contact section with social links
 
-## License
-
-MIT
